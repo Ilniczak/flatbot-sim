@@ -1,7 +1,7 @@
 {
-  "name": "flatbot-sim",
+  "name": "will-it-carry",
   "version": "0.1.0",
-  "description": "A physics simulation of a home robot that fetches a mug: is it worth buying one for this flat?",
+  "description": "Can a home robot bring your mug to the kitchen? A physics simulation of an XLeRobot, and a browser planner for your own room.",
   "type": "module",
   "private": true,
   "license": "MIT",

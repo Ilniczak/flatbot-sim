@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kreator mieszkania</title>
-<meta name="description" content="Narysuj swoje mieszkanie i sprawdź, czy robot przejedzie i dosięgnie. Pliki do symulacji pobierzesz jednym kliknięciem.">
+<title>Will it carry? Try your own room</title>
+<meta name="description" content="Set up your room, drag the furniture and see at once whether a home robot with two arms fits, gets there and reaches. In the browser, no account.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Will it carry?">
+<meta property="og:url" content="https://ilniczak.github.io/will-it-carry/planner.html">
+<meta property="og:title" content="Will it carry? Try your own room.">
+<meta property="og:description" content="Drag the furniture and see at once whether a home robot with two arms fits, gets there and reaches.">
+<meta property="og:image" content="https://ilniczak.github.io/will-it-carry/media/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A robot with two arms on a trolley grips a mug on a dining table">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d5746">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -29,7 +39,7 @@
   <section id="chosen" hidden><h2 id="name"></h2><div class="fields" id="fields"></div><p class="hint" id="about"></p><div class="row"><button type="button" class="soft" id="turn" data-t="turn"></button><button type="button" class="soft" id="copy" data-t="copy"></button><button type="button" class="soft" id="drop" data-t="drop"></button></div></section>
   <section><h2 data-t="arms"></h2><label class="slide"><input type="range" id="raise" min="0" max="30" step="1"><output id="raised" for="raise"></output></label><p class="hint" id="raiseHint"></p></section>
   <section><h2 data-t="run"></h2><p class="hint" data-t="runHint"></p><div class="row"><button type="button" class="main" id="savePlace"><span data-t="get"></span> place.json</button><button type="button" class="main" id="saveBoxes"><span data-t="get"></span> boxes.json</button></div>
-    <pre id="command" tabindex="0"></pre><div class="row"><button type="button" class="soft" id="copyCommand" data-t="copyCommand"></button><a class="soft" id="guide" data-t="guide" href="https://github.com/Ilniczak/flatbot-sim#try-your-own-flat"></a></div></section>
+    <pre id="command" tabindex="0"></pre><div class="row"><button type="button" class="soft" id="copyCommand" data-t="copyCommand"></button><a class="soft" id="guide" data-t="guide" href="https://github.com/Ilniczak/will-it-carry#try-your-own-flat"></a></div></section>
   <section><h2 data-t="files"></h2><div class="row"><label class="soft file"><span data-t="open"></span><input type="file" id="open" accept=".json,application/json"></label><button type="button" class="soft" id="fresh" data-t="fresh"></button><button type="button" class="soft" id="example" data-t="example"></button></div><p class="hint" id="said" role="status"></p><p class="hint" data-t="private"></p></section>
   <p class="fine credit">Dominik Ilnicki / Ilniczak. Robot: <a href="https://github.com/Vector-Wangel/XLeRobot">XLeRobot</a>, Apache 2.0.</p>
 </aside>

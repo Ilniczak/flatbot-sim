@@ -127,8 +127,8 @@ worker.onerror = () => { found = { error: 'worker' }; verdict() }
 function show(moving) { draw(); panel(); model?.show(plan); clearTimeout(timer); timer = setTimeout(ask, moving ? 60 : 0) }
 
 function translate() {
-  t = TEXT[lang]; document.documentElement.lang = lang; document.title = t.title; for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t]; for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', t[e.dataset.label])
-  $('guide').href = 'https://github.com/Ilniczak/flatbot-sim/blob/main/' + t.readme; $('lang').textContent = t.other; $('lang').setAttribute('aria-label', t.language); $('raise').setAttribute('aria-label', t.arms); if (!$('noModel').hidden) $('noModel').textContent = t[$('noModel').dataset.key]
+  t = TEXT[lang]; document.documentElement.lang = lang; document.title = 'Will it carry? ' + t.title; for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t]; for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', t[e.dataset.label])
+  $('guide').href = 'https://github.com/Ilniczak/will-it-carry/blob/main/' + t.readme; $('lang').textContent = t.other; $('lang').setAttribute('aria-label', t.language); $('raise').setAttribute('aria-label', t.arms); if (!$('noModel').hidden) $('noModel').textContent = t[$('noModel').dataset.key]
   $('add').replaceChildren(...['wall', 'cabinet', 'chair', 'sofa', 'shelf', 'box'].map((k) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.kind = k; b.textContent = t.kind[k]; if (k === 'wall') b.setAttribute('aria-pressed', drawing); b.addEventListener('click', () => add(k)); return b })); shown = ''; say(''); draw(); panel(); verdict()
 }
 function save(name, data) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); say(t.saved(name)) }

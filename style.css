@@ -58,6 +58,8 @@ ul { list-style: none; padding: 0 }
 #plan.jump li { display: flex; padding: 0 } #plan.jump button { padding: .45rem 0; text-align: left; font: inherit; line-height: 1.2 } .jump button:hover { color: var(--laser) } #plan.jump li::before { padding: .35rem 0 }
 #saw svg { display: block; width: 100%; border-radius: 4px } #saw circle { fill: var(--laser); stroke: #fff; stroke-width: 2 }
 a { color: inherit; text-underline-offset: .2em } a:hover { color: var(--laser) }
+header .try { display: inline-block; margin-top: .9rem; padding: .8rem 1.1rem; border-radius: 8px; background: var(--laser); color: var(--well); font-weight: 600; line-height: 1; text-decoration: none; pointer-events: auto; transition: background-color .15s } header .try:hover { background: #ff9354; color: var(--well) }
+[data-view=follow] header .try, [data-view=eye] header .try { pointer-events: none; visibility: hidden }
 .credit { margin-top: 0; padding-top: .75rem }
 header { padding: 1rem 1.2rem 1.1rem; border-radius: 10px; background: #0f3429e6 }
 .time { width: 100%; margin-top: 1rem; height: 1.5rem }

@@ -1,14 +1,14 @@
-# flatbot-sim
+# Will it carry?
 
-**Could a home robot cope with this flat? A physics simulation that answers before anyone buys the robot.**
+**Can a home robot bring your mug to the kitchen? Find out before you buy the robot.**
 
-**[Watch the robot in 3D](https://ilniczak.github.io/flatbot-sim/)** · **[Try your own flat](https://ilniczak.github.io/flatbot-sim/planner.html)** · [Film](media/film-en.mp4) · [Po polsku](README.pl.md)
+**[Watch the robot in 3D](https://ilniczak.github.io/will-it-carry/)** · **[Try your own flat](https://ilniczak.github.io/will-it-carry/planner.html)** · [Film](media/film-en.mp4) · [Po polsku](README.pl.md)
 
 [![The robot tips without ballast, then grips the mug and puts it on the island](media/robot.gif)](media/film-en.mp4)
 
 *Click for the film (75 s, no sound). The flat is invented. No real robot has done this yet.*
 
-An [XLeRobot](https://github.com/Vector-Wangel/XLeRobot), two arms on a trolley, has to carry a mug from the dining table to the kitchen island. Motors, friction, gear play and sensor errors are simulated in [MuJoCo](https://mujoco.org). The robot finds the mug and the edges of the worktops in pictures from its own camera, with two small neural networks.
+This is a physics simulation. An [XLeRobot](https://github.com/Vector-Wangel/XLeRobot), two arms on a trolley, has to carry a mug from the dining table to the kitchen island. Motors, friction, gear play and sensor errors are simulated in [MuJoCo](https://mujoco.org). The robot finds the mug and the edges of the worktops in pictures from its own camera, with two small neural networks.
 
 | | Trials that worked |
 | --- | --- |
@@ -23,9 +23,9 @@ What the simulation showed before any money was spent:
 
 ## Try your own flat
 
-[![The flat planner: a plan with the robot's route, the flat in 3D and the checks](media/planner-en.jpg)](https://ilniczak.github.io/flatbot-sim/planner.html)
+[![The flat planner: a plan with the robot's route, the flat in 3D and the checks](media/planner-en.jpg)](https://ilniczak.github.io/will-it-carry/planner.html)
 
-**[Open the planner](https://ilniczak.github.io/flatbot-sim/planner.html)**, set the room's size and drag the furniture. It says at once whether the robot fits, finds a way and reaches. There is nothing to install, and what you draw stays in your browser.
+**[Open the planner](https://ilniczak.github.io/will-it-carry/planner.html)**, set the room's size and drag the furniture. It says at once whether the robot fits, finds a way and reaches. There is nothing to install, and what you draw stays in your browser.
 
 How many trials work is for the simulation to say, and that runs on your computer. [Install it](#run-the-simulation), download `place.json` and `boxes.json` from the planner into a folder called `my-flat`, and run:
 
@@ -38,8 +38,8 @@ FLATBOT_PLACE=my-flat/place.json .venv/bin/python sim/evaluate.py --trials 20 --
 You need Git, Python 3.13 and Node 20.11 or newer. The commands are for macOS and Linux; on Windows use WSL.
 
 ```bash
-git clone https://github.com/Ilniczak/flatbot-sim
-cd flatbot-sim
+git clone https://github.com/Ilniczak/will-it-carry
+cd will-it-carry
 python3 -m venv .venv && .venv/bin/pip install -r sim/requirements.txt
 sh tools/fetch-robot.sh
 npm run trials -- --trials 12 --raise-arms 0.13
@@ -66,6 +66,10 @@ What each file does: **[how it works](docs/how-it-works.md)**. In Polish only: [
 - The robot does not recognise people or animals. If you run the driver on a real machine, keep a hand on a switch that cuts the motors' power.
 - The camera pictures are drawn, not taken. The networks in `robots/` were trained on drawn pictures of another flat, with its owner's permission; that flat is not public. The scripts here make their pictures in the invented flat, so training again gives different networks.
 - Only seeing is learned. The movements are programmed.
+
+## The other robot
+
+A vacuum only has to fit. [Will it vacuum?](https://github.com/Ilniczak/will-it-vacuum) is a robot vacuum simulator in the browser: draw your flat, see whether the robot gets everywhere and what to move if it does not.
 
 ## Licence and credits
 

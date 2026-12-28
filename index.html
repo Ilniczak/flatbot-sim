@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Robot na kołach przenosi kubek</title>
-<meta name="description" content="Nagranie z symulacji fizyki: robot na kołach przenosi kubek ze stołu na wyspę kuchenną w wymyślonym mieszkaniu.">
+<title>Will it carry? A home robot brings a mug to the kitchen</title>
+<meta name="description" content="Can a home robot bring your mug to the kitchen? Watch a physics simulation of an XLeRobot in 3D, then check your own room in the browser. Free, no account.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Will it carry?">
+<meta property="og:url" content="https://ilniczak.github.io/will-it-carry/">
+<meta property="og:title" content="Will it carry? Find out before you buy the robot.">
+<meta property="og:description" content="A robot with two arms carries a mug from the table to the kitchen in a physics simulation. Set up your own room and see whether it fits and reaches.">
+<meta property="og:image" content="https://ilniczak.github.io/will-it-carry/media/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A robot with two arms on a trolley grips a mug on a dining table">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d5746">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +25,9 @@
 <main class="stage" id="stage">
   <canvas id="scene" tabindex="0"></canvas>
   <header>
-    <h1 data-t="title"></h1>
-    <p data-t="lead"></p>
+    <h1 data-t="title">Will it carry the mug?</h1>
+    <p data-t="lead">A home robot brings a mug from the table to the kitchen, in a physics simulation. It finds the mug and the edge of the worktop with its own camera.</p>
+    <a class="try" href="planner.html" data-t="own">Try your own room</a>
   </header>
   <button class="lang" id="lang" type="button"></button>
   <div class="loading" id="loading"><p id="loadingText" data-t="loading"></p><i><b id="bar"></b></i></div>
@@ -41,9 +52,10 @@
   <p class="hint" id="result"></p>
   <p class="hint" data-t="about"></p>
   <p class="hint"><a href="planner.html" data-t="planner"></a></p>
+  <p class="hint"><a href="https://ilniczak.github.io/will-it-vacuum/" data-t="other"></a></p>
   <p class="hint"><a id="film" data-t="film" href="media/film-pl.mp4"></a></p>
   <p class="fine" data-t="fine"></p>
-  <p class="fine credit">Dominik Ilnicki / Ilniczak. Robot: <a href="https://github.com/Vector-Wangel/XLeRobot">XLeRobot</a>, Apache 2.0.</p>
+  <p class="fine credit">Dominik Ilnicki / Ilniczak. <a href="https://github.com/Ilniczak/will-it-carry" data-t="code"></a>. Robot: <a href="https://github.com/Vector-Wangel/XLeRobot">XLeRobot</a>, Apache 2.0.</p>
 </aside>
 <script type="module" src="src/app.js"></script>
 </body>
