@@ -2,7 +2,7 @@
 
 **Czy robot domowy da sobie radę w tym mieszkaniu? Symulacja fizyki, która odpowiada, zanim ktoś go kupi.**
 
-[In English](README.md)
+**[Zobacz robota w 3D](https://ilniczak.github.io/flatbot-sim/)** · **[Sprawdź własne mieszkanie](https://ilniczak.github.io/flatbot-sim/planner.html)** · [Film](media/film-pl.mp4) · [In English](README.md)
 
 [![Robot przewraca się bez obciążnika, potem chwyta kubek i odstawia go na wyspę](media/robot.gif)](media/film-pl.mp4)
 
@@ -21,48 +21,42 @@ Co symulacja pokazała, zanim ktokolwiek wydał pieniądze:
 - **Po podniesieniu ramion robot łatwo się przewraca.** W osobnym obliczeniu wystarczy pociągnąć go do przodu z siłą ok. 0,4 kg. Z 7 kg obciążenia nisko z tyłu wytrzymuje ok. 1,6 kg.
 - **Potrzebny jest skaner laserowy**, którego nie ma w zestawie. Bez niego robot nie wie dokładnie, gdzie jest.
 
-## Zobacz
-
-- **[Robot w 3D](https://ilniczak.github.io/flatbot-sim/)**: nagrana próba. Możesz oglądać całe mieszkanie, jechać za robotem albo patrzeć jego oczami.
-- **[Własne mieszkanie](https://ilniczak.github.io/flatbot-sim/planner.html)**: narysuj je i sprawdź, czy robot się zmieści i dosięgnie.
-
-Obie strony otwierają się w przeglądarce, bez instalowania. Żeby uruchomić je na własnym komputerze, potrzebujesz programu Git i Node 20.11 lub nowszego:
-
-```bash
-git clone https://github.com/Ilniczak/flatbot-sim
-cd flatbot-sim
-npm start
-```
-
-Dopóki ta komenda działa, strony są pod adresem `http://localhost:4173`, tylko na Twoim komputerze.
-
-## Uruchom symulację
-
-W tym samym folderze (`git clone` wyżej). Potrzebne są Python 3.13, Node, a do nagrywania także ImageMagick.
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r sim/requirements.txt
-sh tools/fetch-robot.sh                                   # kształty robota, 19 MB
-npm install && npx playwright install chromium            # rysuje obraz z kamery robota
-npm run trials -- --trials 12 --raise-arms 0.13
-npm test
-```
-
 ## Własne mieszkanie
 
-Narysuj je w **[kreatorze](https://ilniczak.github.io/flatbot-sim/planner.html)**: ustaw wymiary pokoju, przesuń meble, wpisz dokładne liczby. Strona pokazuje mieszkanie w 3D i od razu mówi, czy robot się zmieści, przejedzie i dosięgnie. Liczy to tymi samymi regułami co symulacja. Plan nie opuszcza Twojej przeglądarki.
+[![Kreator mieszkania: plan z trasą robota, widok 3D i wynik sprawdzenia](media/planner-pl.jpg)](https://ilniczak.github.io/flatbot-sim/planner.html)
 
-Ile prób się uda, policzy dopiero symulacja. Zainstaluj ją jak wyżej, pobierz z kreatora `place.json` i `boxes.json` do folderu `moje` i uruchom:
+**[Otwórz kreator](https://ilniczak.github.io/flatbot-sim/planner.html)**, ustaw wymiary pokoju i przesuń meble. Od razu zobaczysz, czy robot się zmieści, przejedzie i dosięgnie. Niczego nie instalujesz, a plan zostaje w Twojej przeglądarce.
+
+Ile prób się uda, policzy dopiero symulacja, którą uruchamia się na komputerze. [Zainstaluj ją](#uruchom-symulację), pobierz z kreatora `place.json` i `boxes.json` do folderu `moje` i uruchom:
 
 ```bash
 FLATBOT_PLACE=moje/place.json .venv/bin/python sim/evaluate.py --trials 20 --raise-arms 0.13
 ```
 
-Robot podjeżdża do stołu od lewej strony planu, a do blatu od dołu. Innego układu na razie nie obsługuje. W Twoim mieszkaniu dostaje położenie kubka z niewielkim błędem, zamiast szukać go kamerą.
+## Uruchom symulację
 
-Co jest w którym pliku, opisuje [README po angielsku](README.md#how-it-works).
+Potrzebujesz programu Git, Pythona 3.13 i Node 20.11 lub nowszego. Komendy są na Maca i Linuksa, a na Windowsie użyj WSL.
 
-Dla kogoś, kto chce złożyć prawdziwego robota: [lista zakupów i pomiarów](docs/lista-do-robota.md) oraz [sterownik](docs/sterownik.md).
+```bash
+git clone https://github.com/Ilniczak/flatbot-sim
+cd flatbot-sim
+python3 -m venv .venv && .venv/bin/pip install -r sim/requirements.txt
+sh tools/fetch-robot.sh
+npm run trials -- --trials 12 --raise-arms 0.13
+```
+
+`pip` instaluje silnik fizyki, a `fetch-robot.sh` pobiera kształty robota (19 MB) z repozytorium XLeRobot. W tych próbach robot dostaje położenie kubka z niewielkim błędem.
+
+Żeby powtórzyć wynik z tabeli, w którym robot szuka kubka kamerą (około 15 minut):
+
+```bash
+npm install && npx playwright install chromium
+npm run trials -- --trials 60 --first 91000 --raise-arms 0.13 --eyes
+```
+
+`npm test` uruchamia testy. `npm start` pokazuje strony z Twojej kopii pod adresem `http://localhost:4173`, dopóki działa.
+
+Co robi który plik: **[jak to działa](docs/how-it-works.md)** (po angielsku). Dla kogoś, kto chce złożyć prawdziwego robota: [lista zakupów i pomiarów](docs/lista-do-robota.md) oraz [sterownik](docs/sterownik.md).
 
 ## Na co uważać
 
