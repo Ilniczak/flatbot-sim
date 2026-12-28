@@ -23,17 +23,22 @@ Co symulacja pokazała, zanim ktokolwiek wydał pieniądze:
 
 ## Zobacz
 
-**[Obejrzyj robota w 3D w przeglądarce](https://ilniczak.github.io/flatbot-sim/)** albo uruchom stronę u siebie:
+- **[Robot w 3D](https://ilniczak.github.io/flatbot-sim/)**: nagrana próba. Możesz oglądać całe mieszkanie, jechać za robotem albo patrzeć jego oczami.
+- **[Własne mieszkanie](https://ilniczak.github.io/flatbot-sim/planner.html)**: narysuj je i sprawdź, czy robot się zmieści i dosięgnie.
+
+Obie strony otwierają się w przeglądarce, bez instalowania. Żeby uruchomić je na własnym komputerze, potrzebujesz programu Git i Node 20.11 lub nowszego:
 
 ```bash
+git clone https://github.com/Ilniczak/flatbot-sim
+cd flatbot-sim
 npm start
 ```
 
-Otwórz http://localhost:4173. Wystarczy Node 20.11 lub nowszy. Strona odtwarza nagraną próbę.
+Dopóki ta komenda działa, strony są pod adresem `http://localhost:4173`, tylko na Twoim komputerze.
 
 ## Uruchom symulację
 
-Potrzebne są Python 3.13, Node, a do nagrywania także ImageMagick.
+W tym samym folderze (`git clone` wyżej). Potrzebne są Python 3.13, Node, a do nagrywania także ImageMagick.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r sim/requirements.txt

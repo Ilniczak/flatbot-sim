@@ -23,17 +23,22 @@ What the simulation showed before any money was spent:
 
 ## See it
 
-**[Watch the robot in 3D in your browser](https://ilniczak.github.io/flatbot-sim/)**, or run it yourself:
+- **[Watch the robot in 3D](https://ilniczak.github.io/flatbot-sim/)**: a recorded trial. Watch the whole flat, follow the robot or look through its eyes.
+- **[Try your own flat](https://ilniczak.github.io/flatbot-sim/planner.html)**: draw it and see whether the robot fits and reaches.
+
+Both open in the browser, with nothing to install. To run the pages on your own computer you need Git and Node 20.11 or newer:
 
 ```bash
+git clone https://github.com/Ilniczak/flatbot-sim
+cd flatbot-sim
 npm start
 ```
 
-Then open http://localhost:4173. You need Node 20.11 or newer and nothing else. The page plays a recorded trial: watch the whole flat, follow the robot or look through its eyes.
+While that command is running, the pages are at `http://localhost:4173` on your computer only.
 
 ## Run the simulation
 
-You need Python 3.13, Node, and ImageMagick if you want to record or redraw the light.
+In the same folder (`git clone` above). You need Python 3.13, Node, and ImageMagick if you want to record or redraw the light.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r sim/requirements.txt
