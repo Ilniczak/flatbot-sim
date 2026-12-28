@@ -23,6 +23,8 @@ Co symulacja pokazała, zanim ktokolwiek wydał pieniądze:
 
 ## Zobacz
 
+**[Obejrzyj robota w 3D w przeglądarce](https://ilniczak.github.io/flatbot-sim/)** albo uruchom stronę u siebie:
+
 ```bash
 npm start
 ```
@@ -51,7 +53,7 @@ Dla kogoś, kto chce złożyć prawdziwego robota: [lista zakupów i pomiarów](
 - W próbach wózek nie może się przewrócić. Przewracanie policzono osobno (`flat/tip.py`).
 - Podwyższenie o 13 cm to plan. Nikt go nie wydrukował ani nie sprawdził, a projektu tu nie ma.
 - Robot nie rozpoznaje ludzi ani zwierząt. Sterownik nie działał jeszcze na prawdziwym sprzęcie. Przy próbach trzymaj rękę na wyłączniku zasilania silników.
-- Sieci uczyły się na rysowanych obrazach innego mieszkania, którego tu nie ma.
+- Sieci uczyły się na rysowanych obrazach innego mieszkania, za zgodą właściciela. Tego mieszkania tu nie ma.
 
 ## Licencja i autorzy
 

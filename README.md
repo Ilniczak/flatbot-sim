@@ -23,6 +23,8 @@ What the simulation showed before any money was spent:
 
 ## See it
 
+**[Watch the robot in 3D in your browser](https://ilniczak.github.io/flatbot-sim/)**, or run it yourself:
+
 ```bash
 npm start
 ```
@@ -78,7 +80,7 @@ In Polish only: [a shopping and measuring list for the real robot](docs/lista-do
 - The cart in the trials cannot tip; that was calculated separately in `flat/tip.py`, as one stiff body.
 - The 13 cm riser is a plan. Nobody has printed or tested one, and no design for it is included here.
 - The robot does not recognise people or animals. If you run the driver on a real machine, keep a hand on a switch that cuts the motors' power.
-- The camera pictures are drawn, not taken. The networks in `robots/` were trained on drawn pictures of another flat, which is not public. The scripts here make their pictures in the invented flat, so training again gives different networks.
+- The camera pictures are drawn, not taken. The networks in `robots/` were trained on drawn pictures of another flat, with its owner's permission; that flat is not public. The scripts here make their pictures in the invented flat, so training again gives different networks.
 - Only seeing is learned. The movements are programmed.
 
 ## Licence and credits
