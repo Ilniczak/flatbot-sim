@@ -1,0 +1,20 @@
+{
+  "name": "flatbot-sim",
+  "version": "0.1.0",
+  "description": "A physics simulation of a home robot that fetches a mug: is it worth buying one for this flat?",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Dominik Ilnicki / Ilniczak",
+  "scripts": {
+    "start": "node serve.mjs",
+    "robot": "sh tools/fetch-robot.sh",
+    "trials": ".venv/bin/python sim/evaluate.py",
+    "test:sim": ".venv/bin/python sim/test_sim.py",
+    "test:robot": ".venv/bin/python sim/test_real.py",
+    "test": "npm run test:sim && npm run test:robot"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

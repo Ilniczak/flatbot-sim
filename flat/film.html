@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Film</title>
+<style>
+@font-face { font-family: B; font-weight: 600; src: url(/fonts/barlow-semi-condensed-latin-600-normal.woff2); unicode-range: U+0000-00FF, U+2010-2030 }
+@font-face { font-family: B; font-weight: 600; src: url(/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2); unicode-range: U+0100-024F }
+@font-face { font-family: T; font-weight: 400; src: url(/fonts/barlow-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+2010-2030 }
+@font-face { font-family: T; font-weight: 400; src: url(/fonts/barlow-latin-ext-400-normal.woff2); unicode-range: U+0100-024F }
+* { box-sizing: border-box; margin: 0 }
+body { overflow: hidden; width: 1920px; height: 1080px; position: relative; font-family: T, sans-serif; color: #f7f5ef }
+canvas { display: block }
+.say { position: absolute; left: 88px; bottom: 76px; max-width: 1080px; padding: 26px 36px 30px; background: #1b2a33ee; border-radius: 14px }
+.say b { display: block; font: 600 58px/1.12 B, sans-serif; text-wrap: balance }
+.say span { display: block; margin-top: 10px; font-size: 33px; line-height: 1.32; color: #dfe4e2; text-wrap: pretty }
+.say.wide { max-width: none; right: 88px; bottom: 40px; padding: 18px 36px 22px } .say.wide b { font-size: 48px }
+.say strong { font: 600 1.12em B, sans-serif; color: #fff }
+.say.big { left: 50%; bottom: auto; top: 50%; transform: translate(-50%, -50%); width: 1400px; max-width: none; padding: 60px 76px 66px }
+.say.big b { font-size: 92px } .say.big span { font-size: 40px; margin-top: 20px }
+.tag { position: absolute; right: 40px; top: 40px; padding: 9px 18px; background: #1b2a33d9; border-radius: 10px; font-size: 27px; font-variant-numeric: tabular-nums }
+.saw { position: absolute; right: 60px; top: 118px; width: 560px; border-radius: 12px; overflow: hidden; background: #1b2a33 }
+.saw p { padding: 10px 16px 12px; font-size: 24px; white-space: nowrap } .saw svg { display: block; width: 560px; height: 315px }
+.half { position: absolute; top: 40px; padding: 12px 26px 14px; border-radius: 12px; background: #1b2a33ee; font: 600 44px B, sans-serif; transform: translateX(-50%) }
+.split { position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #f7f5ef }
+</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
+</head>
+<body><canvas id="scene"></canvas><div id="over"></div><script type="module" src="film.js"></script></body>
+</html>

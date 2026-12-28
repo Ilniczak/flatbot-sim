@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+__pycache__/
+MUJOCO_LOG.TXT
+.DS_Store
+
+# 19 MB of shapes from the XLeRobot project; tools/fetch-robot.sh brings them
+robots/xlerobot/
+
+# pictures for training the networks; sim/look_data.py and sim/edge_look.py make them
+sim/data/
+
+# photographs may show a home and carry its position
+sim/photos/
+
+# frames of the film
+frames/

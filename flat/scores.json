@@ -1,0 +1,14 @@
+{
+ "stock": {
+  "worked": 0,
+  "trials": 60
+ },
+ "with_riser": {
+  "worked": 59,
+  "trials": 60,
+  "low": 0.911,
+  "high": 0.997,
+  "from_pictures": true
+ },
+ "first_seed": 91000
+}

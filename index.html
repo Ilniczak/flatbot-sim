@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robot na kołach przenosi kubek</title>
+<meta name="description" content="Nagranie z symulacji fizyki: robot na kołach przenosi kubek ze stołu na wyspę kuchenną w wymyślonym mieszkaniu.">
+<meta name="theme-color" content="#1d5746">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+<main class="stage" id="stage">
+  <canvas id="scene" tabindex="0"></canvas>
+  <header>
+    <h1 data-t="title"></h1>
+    <p data-t="lead"></p>
+  </header>
+  <button class="lang" id="lang" type="button"></button>
+  <div class="loading" id="loading"><p id="loadingText" data-t="loading"></p><i><b id="bar"></b></i></div>
+  <div class="controls" id="controls">
+    <div class="group" role="group" data-label="view"><button type="button" data-view="whole" data-t="whole" aria-pressed="true"></button><button type="button" data-view="follow" data-t="follow" aria-pressed="false"></button><button type="button" data-view="eye" data-t="eye" aria-pressed="false"></button></div>
+    <div class="group" role="group" data-label="speed"><button type="button" data-speed="1" aria-pressed="false">1×</button><button type="button" data-speed="2" aria-pressed="true">2×</button><button type="button" data-speed="6" aria-pressed="false">6×</button></div>
+    <button type="button" class="solo" id="pause" data-t="pause" aria-pressed="false"></button>
+  </div>
+</main>
+<aside class="panel" aria-label="Robot">
+  <p class="status" id="status" aria-live="polite"></p>
+  <input class="time" id="bar2" type="range" min="0" max="1" step="0.1" value="0" data-label="time">
+  <dl>
+    <div><dt data-t="clock"></dt><dd id="clock">0:00</dd></div>
+    <div><dt data-t="grip"></dt><dd id="grip">0%</dd></div>
+    <div><dt data-t="lost"></dt><dd id="lost"></dd></div>
+  </dl>
+  <div id="saw" hidden><h2 data-t="saw"></h2><svg viewBox="0 0 640 360" role="img"><image id="picture" width="640" height="360"/><g id="points"></g></svg><p class="hint" data-t="sawHint"></p></div>
+  <h2 data-t="steps"></h2>
+  <ol id="plan" class="jump"></ol>
+  <h2 data-t="rate"></h2>
+  <p class="hint" id="result"></p>
+  <p class="hint" data-t="about"></p>
+  <p class="hint"><a id="film" data-t="film" href="media/film-pl.mp4"></a></p>
+  <p class="fine" data-t="fine"></p>
+  <p class="fine credit">Dominik Ilnicki / Ilniczak. Robot: <a href="https://github.com/Vector-Wangel/XLeRobot">XLeRobot</a>, Apache 2.0.</p>
+</aside>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+numpy==2.5.5
+jax==0.11.1
+pyserial
+opencv-python-headless

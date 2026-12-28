@@ -1,0 +1,324 @@
+{
+ "name": "XLeRobot 0.4 (two wheels)",
+ "source": "github.com/Vector-Wangel/XLeRobot: arm lengths from simulation/mujoco/xlerobot.xml (Apache-2.0), body and mounting of version 0.4.0 from the project's newer model and documentation",
+ "driving": [
+  -0.19,
+  0.25,
+  0.25
+ ],
+ "working": [
+  -0.19,
+  0.175,
+  0.25
+ ],
+ "height": 1.3,
+ "ground": 0.03,
+ "margin": 0.03,
+ "physics": {
+  "robot_mass": {
+   "value": 20,
+   "range": [
+    18.5,
+    21.5
+   ],
+   "source": "about 12 from the XLeRobot documentation (robots/sources.md), plus the printed riser and 7 kg of ballast at the back that keeps the cart from tipping towards the arms"
+  },
+  "arm_mass": {
+   "value": 0.75,
+   "range": [
+    0.63,
+    0.85
+   ],
+   "source": "robots/sources.md: drawing 0.63, a paper that weighed it 0.76 to 0.84"
+  },
+  "mass_height": {
+   "value": 0.43,
+   "range": [
+    0.36,
+    0.5
+   ],
+   "source": "computed from the parts; low confidence"
+  },
+  "cart_width": {
+   "value": 0.45,
+   "range": [
+    0.45,
+    0.45
+   ],
+   "source": "IKEA RASKOG"
+  },
+  "cart_depth": {
+   "value": 0.35,
+   "range": [
+    0.35,
+    0.35
+   ],
+   "source": "IKEA RASKOG"
+  },
+  "cart_height": {
+   "value": 0.77,
+   "range": [
+    0.77,
+    0.77
+   ],
+   "source": "IKEA RASKOG"
+  },
+  "arm_foot_x": {
+   "value": 0.09,
+   "range": [
+    0.09,
+    0.09
+   ],
+   "source": "XLeRobot 0.4.0 model, huggingface.co/spaces/VectorW/xlerobot-sim"
+  },
+  "arm_foot_y": {
+   "value": 0.11,
+   "range": [
+    0.11,
+    0.11
+   ],
+   "source": "XLeRobot 0.4.0 model, huggingface.co/spaces/VectorW/xlerobot-sim"
+  },
+  "arm_foot_z": {
+   "value": 0.7815,
+   "range": [
+    0.7765,
+    0.7865
+   ],
+   "source": "XLeRobot 0.4.0 model, huggingface.co/spaces/VectorW/xlerobot-sim: shoulder axis 0.884 m above the floor, settled"
+  },
+  "servo_torque": {
+   "value": 3.0,
+   "range": [
+    2.6,
+    3.7
+   ],
+   "source": "robots/sources.md: data sheet 2.94, bench test 3.24"
+  },
+  "servo_speed": {
+   "value": 4.7,
+   "range": [
+    4.2,
+    5.0
+   ],
+   "source": "robots/sources.md: Feetech data sheet, 45 rpm +-10%"
+  },
+  "servo_stiffness": {
+   "value": 15,
+   "range": [
+    11,
+    19
+   ],
+   "source": "robots/sources.md: loads hung on an XLeRobot-Pro arm give 11.6 to 14, Rhoban's bench 17.7"
+  },
+  "servo_damping": {
+   "value": 1.22,
+   "range": [
+    0.86,
+    1.56
+   ],
+   "source": "robots/sources.md: 1.26 in all (0.9 to 1.6), of which 0.04 is joint_damping; the motor model adds none of its own (measured)"
+  },
+  "joint_damping": {
+   "value": 0.04,
+   "range": [
+    0.02,
+    0.08
+   ],
+   "source": "github.com/Rhoban/bam, identified 12 V STS3215 at P=16"
+  },
+  "joint_friction": {
+   "value": 0.17,
+   "range": [
+    0.08,
+    0.35
+   ],
+   "source": "robots/sources.md: Rhoban's bench; the top end stands for friction that grows with load"
+  },
+  "joint_armature": {
+   "value": 0.028,
+   "range": [
+    0.022,
+    0.031
+   ],
+   "source": "robots/sources.md: Rhoban's bench"
+  },
+  "jaw_torque_share": {
+   "value": 0.7,
+   "range": [
+    0.6,
+    0.75
+   ],
+   "source": "robots/sources.md: LeRobot's 50% limit; a bench test at that setting read 2.16 N m"
+  },
+  "finger_friction": {
+   "value": 0.35,
+   "range": [
+    0.2,
+    0.5
+   ],
+   "source": "estimate, not measured: bare plastic finger on glazed ceramic; no source found"
+  },
+  "mug_friction": {
+   "value": 0.3,
+   "range": [
+    0.2,
+    0.45
+   ],
+   "source": "robots/sources.md: ceramic on wood 0.28, steel 0.34, acrylic 0.32; polished stone not covered"
+  },
+  "base_push": {
+   "value": 40,
+   "range": [
+    30,
+    50
+   ],
+   "source": "estimate, not measured"
+  },
+  "base_grip": {
+   "value": 150,
+   "range": [
+    100,
+    200
+   ],
+   "source": "estimate, not measured"
+  },
+  "base_speed": {
+   "value": 0.22,
+   "range": [
+    0.22,
+    0.22
+   ],
+   "source": "3000 steps/s limit in the XLeRobot driver"
+  },
+  "base_accel": {
+   "value": 0.15,
+   "range": [
+    0.15,
+    0.15
+   ],
+   "source": "measured on XLeRobot-Pro with acceleration register 20; our driver has to set it"
+  },
+  "arm_raise": 0.0,
+  "servo_play": {
+   "value": 0.3,
+   "range": [
+    0.15,
+    0.45
+   ],
+   "source": "robots/sources.md: degrees either way in which the gears do not push: 0.6 in all (0.3 to 0.9)"
+  }
+ },
+ "carrying": [
+  -0.19,
+  0.36,
+  0.25
+ ],
+ "errors": {
+  "calibration": {
+   "sd": 0.012,
+   "source": "estimate, not measured"
+  },
+  "place": {
+   "sd": 0.04,
+   "source": "robots/sources.md: metres along each axis, so 5 cm off on average, as published for lidar localisation; this robot has no lidar as sold"
+  },
+  "heading": {
+   "sd": 0.033,
+   "source": "robots/sources.md: 1.5 degrees off on average"
+  },
+  "place_jitter": {
+   "sd": 0.004,
+   "source": "estimate, not measured"
+  },
+  "heading_jitter": {
+   "sd": 0.004,
+   "source": "estimate, not measured"
+  },
+  "camera": {
+   "sd": 0.005,
+   "source": "robots/sources.md: a fixed offset of about 7 mm, drawn once per robot"
+  },
+  "see": {
+   "sd": 0.002,
+   "source": "estimate, not measured"
+  },
+  "see_far": {
+   "sd": 0.004,
+   "source": "estimate, not measured"
+  },
+  "slip": {
+   "sd": 0.04,
+   "source": "estimate, not measured"
+  },
+  "size": {
+   "sd": 0.003,
+   "source": "estimate, not measured"
+  },
+  "handle": {
+   "sd": 0.12,
+   "source": "estimate, not measured"
+  },
+  "see_spot": {
+   "sd": 0.0085,
+   "source": "robots/sources.md: median 10 mm, drawn afresh for each place the robot looks from; averaging many frames does not remove it"
+  },
+  "map_height": {
+   "sd": 0.004,
+   "source": "estimate, not measured: how far table tops are from the drawing"
+  },
+  "neck": {
+   "sd": 0.009,
+   "source": "robots/sources.md: +-1 degree of pan and tilt, taken as two sd; how far the camera points from where it should, fixed per robot. Used when the robot works from pictures"
+  },
+  "neck_play": {
+   "sd": 0.005,
+   "source": "estimate, not measured: 0.3 degrees more, new every time the neck moves"
+  },
+    "scan": {"sd": 0.01, "source": "estimate, not measured: a cheap 2D laser scanner, about 1 cm per reading and 1 cm for good. Data sheets of cheap ones say up to 3 cm; 0.02 and 0.03 were tried too and cost nothing measurable. The robot as sold has none; it has to be added"},
+    "drawing": {"sd": 0.02, "source": "estimate, not measured: how far furniture and walls stand from where the drawing has them, drawn afresh for every square metre of the flat"}
+ },
+ "arm": {
+  "shoulder": [
+   0.0306,
+   0.1025
+  ],
+  "upper": [
+   0.11257,
+   -0.028
+  ],
+  "lower": [
+   0.1349,
+   0.0052
+  ],
+  "hand": 0.0601,
+  "finger": 0.106,
+  "keep_out": [
+   0.08,
+   0.14
+  ],
+  "limits": {
+   "pan": [
+    -1.92,
+    1.92
+   ],
+   "lift": [
+    -0.174,
+    3.32
+   ],
+   "elbow": [
+    -0.174,
+    3.14
+   ],
+   "wrist": [
+    -1.658,
+    1.658
+   ],
+   "roll": [
+    -2.74,
+    2.74
+   ]
+  },
+  "source": "joint positions at zero angle in metres (forward, up), read from the published model; travel of the real SO-100/101 joints from mujoco_menagerie and github.com/TheRobotStudio/SO-ARM100, because the published XLeRobot file allows more"
+ }
+}

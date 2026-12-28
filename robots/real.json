@@ -1,0 +1,60 @@
+{
+ "note": "What belongs to one real robot. null means: not measured yet. sim/setup_robot.py fills most of this in; see sterownik.md.",
+ "ports": {
+  "one": null,
+  "two": null,
+  "lidar": null,
+  "camera": 0
+ },
+ "right_arm": true,
+ "motors": {
+  "left_pan": {"bus": "one", "id": 1, "sign": null, "zero": null},
+  "left_lift": {"bus": "one", "id": 2, "sign": null, "zero": null},
+  "left_elbow": {"bus": "one", "id": 3, "sign": null, "zero": null},
+  "left_wrist": {"bus": "one", "id": 4, "sign": null, "zero": null},
+  "left_roll": {"bus": "one", "id": 5, "sign": null, "zero": null},
+  "left_jaw": {"bus": "one", "id": 6, "sign": null, "zero": null},
+  "right_pan": {"bus": "two", "id": 1, "sign": null, "zero": null},
+  "right_lift": {"bus": "two", "id": 2, "sign": null, "zero": null},
+  "right_elbow": {"bus": "two", "id": 3, "sign": null, "zero": null},
+  "right_wrist": {"bus": "two", "id": 4, "sign": null, "zero": null},
+  "right_roll": {"bus": "two", "id": 5, "sign": null, "zero": null},
+  "right_jaw": {"bus": "two", "id": 6, "sign": null, "zero": null},
+  "head_pan": {"bus": "one", "id": 7, "sign": null, "zero": null},
+  "head_tilt": {"bus": "one", "id": 8, "sign": null, "zero": null},
+  "wheel_left": {"bus": "two", "id": 9, "sign": null, "zero": 0},
+  "wheel_right": {"bus": "two", "id": 10, "sign": null, "zero": 0}
+ },
+ "foot": [0.09, 0.11, 0.9115],
+ "foot_note": "foot of the left arm, where its upright axis meets its base: ahead of the middle between the wheels, to the left, above the floor; with the arms raised by 13 cm",
+ "wheels": {
+  "radius": 0.0635,
+  "track": null,
+  "idle_amps": null
+ },
+ "lidar": {
+  "x": 0.175,
+  "y": 0.0,
+  "turn": 0.0,
+  "upside_down": false
+ },
+ "camera": {
+  "lens": null,
+  "ahead_of_neck": 0.0,
+  "pan": 0.0,
+  "tilt": 0.0,
+  "roll": 0.0,
+  "zoom": 1.0,
+  "delay": 0.08,
+  "focus": 0
+ },
+ "jaw_effort": 1.44,
+ "jaw_effort_note": "share of torque per share of drive the servo reports: a bench test read 72% torque at a 50% limit",
+ "furniture": {
+  "table": null,
+  "island": null
+ },
+ "furniture_note": "heights of the table and the island in metres, to 3 mm",
+ "start": [3.7, 1.0, 1.5708],
+ "start_note": "where it is put before it starts: x and y on the plan in metres, heading in radians"
+}
