@@ -5,11 +5,11 @@ const here = (f) => new URL(f, import.meta.url).href
 const quat = ([w, x, y, z]) => new THREE.Quaternion(x, y, z, w), rand = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647
 const linear = (c) => new THREE.Color(c)
 
-function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+export function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
 const grain = (x, w, h, r, n, dark, X = 0, Y = 0) => { for (let i = 0; i < n; i++) { const y = Y + r() * h; x.strokeStyle = `rgba(${r() < 0.5 ? '70,40,15' : '255,235,205'},${dark * r()})`; x.lineWidth = 0.5 + r() * 2; x.beginPath(); x.moveTo(X, y); x.bezierCurveTo(X + w * 0.3, y + (r() - 0.5) * 8, X + w * 0.6, y + (r() - 0.5) * 8, X + w, y); x.stroke() } }
 
 // Each texture covers so many metres, and is multiplied with the part's own colour.
-const LOOKS = {
+export const LOOKS = {
   wood: { size: [1.2, 0.6], rough: 0.55, draw: (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); grain(x, w, h, rand(5), 130, 0.16) } },
   floor: { size: [2.4, 1.28], rough: 0.5, draw: (x, w, h) => { const r = rand(9), n = 8, b = h / n; for (let j = 0; j < n; j++) { const o = (j * 0.37 % 1) * w; for (const X of [o - w, o]) { const s = 190 + rand(j + 3)() * 60 + (j * 53 % 40); x.save(); x.beginPath(); x.rect(X, j * b, w, b); x.clip(); x.fillStyle = `rgb(${Math.min(255, s + 8)},${Math.min(255, s)},${Math.min(255, s - 6)})`; x.fillRect(X, j * b, w, b); grain(x, w, b, rand(j + 21), 34, 0.17, X, j * b); x.strokeStyle = 'rgba(60,35,15,.55)'; x.lineWidth = 2; x.strokeRect(X, j * b, w, b); x.restore() } } r() } },
   tiles: { size: [0.6, 0.3], rough: 0.25, draw: (x, w, h) => { x.fillStyle = '#b9b4a8'; x.fillRect(0, 0, w, h); const r = rand(3); for (let j = 0; j < 4; j++) for (let i = -1; i < 4; i++) { const s = 238 + r() * 17; x.fillStyle = `rgb(${s},${s},${s - 3})`; x.fillRect((i + (j % 2) / 2) * w / 4 + 2, j * h / 4 + 2, w / 4 - 4, h / 4 - 4) } } },

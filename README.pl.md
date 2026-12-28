@@ -43,7 +43,19 @@ npm run trials -- --trials 12 --raise-arms 0.13
 npm test
 ```
 
-Jak sprawdzić własne mieszkanie i co jest w którym pliku, opisuje [README po angielsku](README.md#try-your-own-flat).
+## Własne mieszkanie
+
+Narysuj je w **[kreatorze](https://ilniczak.github.io/flatbot-sim/planner.html)**: ustaw wymiary pokoju, przesuń meble, wpisz dokładne liczby. Strona pokazuje mieszkanie w 3D i od razu mówi, czy robot się zmieści, przejedzie i dosięgnie. Liczy to tymi samymi regułami co symulacja. Plan nie opuszcza Twojej przeglądarki.
+
+Ile prób się uda, policzy dopiero symulacja. Zainstaluj ją jak wyżej, pobierz z kreatora `place.json` i `boxes.json` do folderu `moje` i uruchom:
+
+```bash
+FLATBOT_PLACE=moje/place.json .venv/bin/python sim/evaluate.py --trials 20 --raise-arms 0.13
+```
+
+Robot podjeżdża do stołu od lewej strony planu, a do blatu od dołu. Innego układu na razie nie obsługuje. W Twoim mieszkaniu dostaje położenie kubka z niewielkim błędem, zamiast szukać go kamerą.
+
+Co jest w którym pliku, opisuje [README po angielsku](README.md#how-it-works).
 
 Dla kogoś, kto chce złożyć prawdziwego robota: [lista zakupów i pomiarów](docs/lista-do-robota.md) oraz [sterownik](docs/sterownik.md).
 

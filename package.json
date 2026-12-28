@@ -12,7 +12,8 @@
     "trials": ".venv/bin/python sim/evaluate.py",
     "test:sim": ".venv/bin/python sim/test_sim.py",
     "test:robot": ".venv/bin/python sim/test_real.py",
-    "test": "npm run test:sim && npm run test:robot"
+    "test:rules": ".venv/bin/python sim/test_rules.py",
+    "test": "npm run test:sim && npm run test:robot && npm run test:rules"
   },
   "devDependencies": {
     "playwright": "^1.63.0"

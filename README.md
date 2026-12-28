@@ -47,13 +47,15 @@ npm test
 
 ## Try your own flat
 
-Copy `flat/place.json` and `flat/boxes.json`, put in your own measurements, and name the copy:
+Draw it in the **[flat planner](https://ilniczak.github.io/flatbot-sim/planner.html)**: set the room's size, drag the furniture, type exact measurements. The page shows the flat in 3D and says at once whether the robot fits, finds a way and reaches. It uses the same rules as the simulation (`sim/test_rules.py` compares the two). Nothing you draw leaves your browser.
+
+How many trials work is for the simulation to say. Install it as above, download `place.json` and `boxes.json` from the planner into a folder called `my-flat`, and run:
 
 ```bash
-FLATBOT_PLACE=my-flat/place.json npm run trials -- --trials 12 --raise-arms 0.13
+FLATBOT_PLACE=my-flat/place.json .venv/bin/python sim/evaluate.py --trials 20 --raise-arms 0.13
 ```
 
-`place.json` says where the table, the island and the starting point are. `boxes.json` lists everything solid as `[x0, x1, y0, y1, z0, z1]` in metres. The robot comes to the table heading along +x and to the island heading along +y. `--eyes` also needs a drawing of the flat: see `flat/home.py`, which makes all of these files, and `flat/camera.js`.
+You can also write the files by hand. `place.json` says where the table, the worktop and the starting point are. `boxes.json` lists everything solid as `[x0, x1, y0, y1, z0, z1]` in metres. The robot comes to the table heading along +x and to the worktop heading along +y, so the worktop's front has to be a quarter turn to the left of the table's. In your own flat the robot is told where the mug is, with an error; finding it with the camera (`--eyes`) also needs a drawing of the flat: see `flat/home.py` and `flat/camera.js`.
 
 ## How it works
 

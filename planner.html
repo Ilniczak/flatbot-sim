@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kreator mieszkania</title>
+<meta name="description" content="Narysuj swoje mieszkanie i sprawdź, czy robot przejedzie i dosięgnie. Pliki do symulacji pobierzesz jednym kliknięciem.">
+<meta name="theme-color" content="#1d5746">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="planner.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body class="planner">
+<header class="top">
+  <a class="home" href="index.html" data-t="back"></a>
+  <h1 data-t="title"></h1>
+  <div class="tools"><button type="button" id="undo" data-t="undo"></button><button type="button" id="redo" data-t="redo"></button><button type="button" id="spin" data-t="spin"></button><button type="button" class="lang" id="lang"></button></div>
+</header>
+<section class="draw" id="draw">
+  <svg id="plan" role="group" data-label="plan"></svg>
+  <p class="tip" id="tip"></p>
+</section>
+<section class="model" id="model"><canvas id="scene" tabindex="0" role="img" data-label="model"></canvas><p class="tip" id="noModel" hidden></p></section>
+<aside class="panel">
+  <section id="verdict" aria-live="polite"><h2 id="answer"></h2><ul id="checks"></ul></section>
+  <section><h2 data-t="room"></h2><div class="fields"><label><span data-t="width"></span><input id="roomW" inputmode="decimal"></label><label><span data-t="depth"></span><input id="roomD" inputmode="decimal"></label></div></section>
+  <section><h2 data-t="add"></h2><div class="add" id="add"></div></section>
+  <section id="chosen" hidden><h2 id="name"></h2><div class="fields" id="fields"></div><p class="hint" id="about"></p><div class="row"><button type="button" class="soft" id="turn" data-t="turn"></button><button type="button" class="soft" id="copy" data-t="copy"></button><button type="button" class="soft" id="drop" data-t="drop"></button></div></section>
+  <section><h2 data-t="arms"></h2><label class="slide"><input type="range" id="raise" min="0" max="30" step="1"><output id="raised" for="raise"></output></label><p class="hint" id="raiseHint"></p></section>
+  <section><h2 data-t="run"></h2><p class="hint" data-t="runHint"></p><div class="row"><button type="button" class="main" id="savePlace"><span data-t="get"></span> place.json</button><button type="button" class="main" id="saveBoxes"><span data-t="get"></span> boxes.json</button></div>
+    <pre id="command" tabindex="0"></pre><div class="row"><button type="button" class="soft" id="copyCommand" data-t="copyCommand"></button><a class="soft" id="guide" data-t="guide" href="https://github.com/Ilniczak/flatbot-sim#try-your-own-flat"></a></div></section>
+  <section><h2 data-t="files"></h2><div class="row"><label class="soft file"><span data-t="open"></span><input type="file" id="open" accept=".json,application/json"></label><button type="button" class="soft" id="fresh" data-t="fresh"></button><button type="button" class="soft" id="example" data-t="example"></button></div><p class="hint" id="said" role="status"></p><p class="hint" data-t="private"></p></section>
+  <p class="fine credit">Dominik Ilnicki / Ilniczak. Robot: <a href="https://github.com/Vector-Wangel/XLeRobot">XLeRobot</a>, Apache 2.0.</p>
+</aside>
+<script type="module" src="src/planner.js"></script>
+</body>
+</html>
